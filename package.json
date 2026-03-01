@@ -1,0 +1,25 @@
+{
+  "name": "macroexpresssyntaxhighlight",
+  "displayName": "MacroExpressSyntaxHighlight",
+  "description": "Highlights and Syntaxes MacroExpress (So you can also escape)",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "mex",
+      "aliases": ["MacroExpress", "mex"],
+      "extensions": [".mex"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "mex",
+      "scopeName": "source.macroexpress",
+      "path": "./syntaxes/mex.tmLanguage.json"
+    }]
+  }
+}

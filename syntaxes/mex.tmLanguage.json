@@ -1,0 +1,106 @@
+{
+"scopeName": "source.macroexpress",
+"patterns": [
+    { "include": "#comments" },
+    { "include": "#tags" },
+    { "include": "#strings" },
+    { "include": "#variables" },
+    { "include": "#keywords" },
+    { "include": "#commands" },
+    { "include": "#attributes" }
+	],
+	"repository": {
+
+    "comments": {
+		"patterns": [
+        {
+			"name": "comment.block.macroexpress",
+			"begin": "<COMMENT",
+			"end": "/>",
+			"patterns": [
+            {
+				"name": "string.quoted.double.comment.macroexpress",
+				"begin": "\"",
+				"end": "\""
+            }
+		]
+        }
+	]
+    },
+"tags": {
+    "patterns": [
+        {
+            "name": "meta.tag.macroexpress",
+            "begin": "(</?)",
+            "beginCaptures": {
+                "1": { "name": "punctuation.definition.tag.begin.macroexpress" }
+            },
+            "end": "(/?>)",
+            "endCaptures": {
+                "1": { "name": "punctuation.definition.tag.end.macroexpress" }
+            },
+            "patterns": [
+                { "include": "#keywords" },
+                { "include": "#commands" },
+                { "include": "#attributes" },
+                { "include": "#strings" },
+                { "include": "#variables" }
+            ]
+        }
+    ]
+},
+
+    "strings": {
+		"patterns": [
+        {
+			"name": "string.quoted.double.macroexpress",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [
+            { "include": "#variables" }
+		]
+        }
+	]
+    },
+
+    "variables": {
+		"patterns": [
+        {
+			"name": "variable.other.macroexpress",
+			"match": "%[^%]+%"
+        }
+	]
+    },
+
+"keywords": {
+    "patterns": [
+        {
+            "name": "keyword.control.macroexpress",
+            "match": "\\b(IF VARIABLE|IF MESSAGE|IF NOT FILE EXISTS|END IF|END REPEAT|CONVERT DATE\\/TIME TO DECIMAL|CONVERT DECIMAL TO DATE\\/TIME|VARIABLE MODIFY DATE\\/TIME|VARIABLE MODIFY DECIMAL|VARIABLE SET TO ASCII CHAR|VARIABLE SET FROM MISC|TEXT BOX DISPLAY|TEXT BOX UPDATE|TEXT BOX CLOSE|PROGRAM LAUNCH|GET MOUSE POSITION|SPLIT STRING|DATE\\/TIME|MESSAGEBOX|MOUSE MOVE|CAPS LOCK|DELAY|GOTO|LABEL|ELSE|OR|AND|IF)\\b"
+        }
+    ]
+},
+
+    "commands": {
+		"patterns": [
+        {
+			"name": "keyword.other.command.macroexpress",
+			"match": "\\b(MACRO RUN|VARIABLE SET STRING|VARIABLE MODIFY INTEGER|VARIABLE MODIFY STRING|VARIABLE SET BOOL|VARIABLE SET INTEGER|EXTERNAL SCRIPT|MACRO RETURN|MACRO STOP)\\b"
+        },
+        {
+			"name": "support.function.macroexpress",
+			"match": "\\b(Text Type|Variable Set|Delay|Wait)\\b"
+        }
+		]
+    },
+
+    "attributes": {
+		"patterns": [
+        {
+			"name": "entity.other.attribute-name.macroexpress",
+			"match": "\\b(Variable|Value|Condition|IgnoreCase|Option|Destination|Command|Name|ID|Wait|Language|Encoding)\\b(?==)"
+        }
+		]
+    }
+	}
+}

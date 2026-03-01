@@ -1,0 +1,24 @@
+{
+    "comments": {
+        "blockComment": ["<COMMENT", "/>"]
+    },
+
+    "brackets": [
+        ["<", ">"]
+    ],
+
+    "autoClosingPairs": [
+        { "open": "<", "close": ">" },
+        { "open": "\"", "close": "\"" }
+    ],
+
+    "surroundingPairs": [
+        ["<", ">"],
+        ["\"", "\""]
+    ],
+
+    "indentationRules": {
+        "increaseIndentPattern": "<(IF|REPEAT|LABEL|COMMENT|EXTERNAL SCRIPT)\\b(?!.*?/>)",
+        "decreaseIndentPattern": "<END\\s+(IF|REPEAT)|</"
+    }
+}
